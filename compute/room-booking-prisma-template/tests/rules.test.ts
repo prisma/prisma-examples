@@ -21,6 +21,10 @@ describe("isWithinOpeningHours (08:00 to 18:00 office time)", () => {
     expect(isWithinOpeningHours(at("2026-10-27T16:30:00Z"), at("2026-10-27T17:30:00Z"))).toBe(false);
   });
 
+  it("refuses an end one millisecond after closing", () => {
+    expect(isWithinOpeningHours(at("2026-10-27T16:30:00Z"), at("2026-10-27T17:00:00.001Z"))).toBe(false);
+  });
+
   it("refuses a booking that runs into the next day", () => {
     expect(isWithinOpeningHours(at("2026-10-27T16:00:00Z"), at("2026-10-28T08:00:00Z"))).toBe(false);
   });

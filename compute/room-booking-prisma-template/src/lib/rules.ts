@@ -15,7 +15,8 @@ import { CLOSE_HOUR, OFFICE_TIME_ZONE, OPEN_HOUR, SLOT_MINUTES } from "./office.
 
 export type RuleViolation = "outside-opening-hours" | "in-the-past";
 
-const minutesIntoDay = (d: Date) => d.getHours() * 60 + d.getMinutes();
+const millisecondsIntoDay = (d: Date) =>
+  d.getHours() * 3_600_000 + d.getMinutes() * 60_000 + d.getSeconds() * 1_000 + d.getMilliseconds();
 const sameDay = (a: Date, b: Date) =>
   a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 
@@ -23,7 +24,11 @@ const sameDay = (a: Date, b: Date) =>
 export function isWithinOpeningHours(start: Date, end: Date): boolean {
   const s = utcToZoned(start, OFFICE_TIME_ZONE);
   const e = utcToZoned(end, OFFICE_TIME_ZONE);
-  return sameDay(s, e) && minutesIntoDay(s) >= OPEN_HOUR * 60 && minutesIntoDay(e) <= CLOSE_HOUR * 60;
+  return (
+    sameDay(s, e) &&
+    millisecondsIntoDay(s) >= OPEN_HOUR * 3_600_000 &&
+    millisecondsIntoDay(e) <= CLOSE_HOUR * 3_600_000
+  );
 }
 
 /** The start of the slot `now` is in: bookings may start there, not earlier. */
