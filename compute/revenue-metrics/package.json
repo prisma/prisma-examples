@@ -15,10 +15,7 @@
     "db:migrate": "prisma db migrate --yes",
     "db:seed": "tsx src/prisma/seed-cli.ts",
     "composer:deploy": "prisma deploy",
-    "deploy": "bun run build && bun run composer:deploy",
-    "compute:login": "prisma auth login",
-    "compute:connect": "prisma git connect",
-    "compute:open": "prisma service open"
+    "deploy": "bun run build && bun run composer:deploy"
   },
   "dependencies": {
     "@prisma/composer": "0.38.0",

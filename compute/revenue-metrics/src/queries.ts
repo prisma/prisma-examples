@@ -41,7 +41,7 @@ function buildQueries(db: Db) {
     mrr: db.raw.sql`
 WITH items AS (
   SELECT s.status, s.created, s.ended_at,
-         p.unit_amount * si.quantity
+         p.unit_amount::int8 * si.quantity
          * CASE p.recurring_interval
              WHEN 'day'   THEN 365.0 / 12
              WHEN 'week'  THEN 52.0 / 12
