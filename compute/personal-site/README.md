@@ -30,18 +30,15 @@ Then open http://localhost:4321.
 
 ## Deploy to Prisma Compute
 
-Connect this repository to Prisma Cloud. Every push to the connected branch
-then runs the included GitHub Actions workflow, which builds the site and
-deploys it to Prisma Compute with Composer.
+Import this repository in the [Prisma Console](https://console.prisma.io)
+and choose Prisma Builds. Every push then builds the site and deploys it to
+Prisma Compute with Composer: the default branch to production, every other
+branch to a preview named after it.
+
+After the first deploy, log in and open the running service with:
 
 ```bash
 bun run compute:login
-bun run compute:connect
-```
-
-After connecting, open the running service with:
-
-```bash
 bun run compute:open
 ```
 

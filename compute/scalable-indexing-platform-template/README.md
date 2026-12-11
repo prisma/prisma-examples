@@ -111,7 +111,7 @@ bun run composer:deploy
 
 A deploy creates the Prisma project (named after the module in `module.ts`) if it does not exist, provisions a Prisma Postgres database, applies the migrations in `migrations/`, deploys the app and prints its URL. The first visit seeds the sample catalog. Later deploys apply only what changed.
 
-To deploy on every push, connect the repository once with `bunx prisma git connect`. The included workflow (`.github/workflows/prisma-deploy.yml`) then deploys the default branch to production and every other branch to a preview with its own database; deleting a branch removes its preview.
+To deploy on every push, import the repository in the [Prisma Console](https://console.prisma.io) and choose Prisma Builds. Every push then deploys: the default branch to production, every other branch to a preview with its own database.
 
 - **Region:** the first deploy creates the project in `us-east-1`. To use another region, change `prismaCloud({ region })` in `prisma.config.ts` **before** the first deploy; it cannot change later.
 - **Environment variables:** none are needed on Prisma Compute. The app gets its database from Composer (`service.load()` in `src/prisma/db.ts`). `DATABASE_URL` is only for local development and the seed scripts.
@@ -197,7 +197,7 @@ src/
 ## 🧩 Make it yours
 
 - **Your data:** edit the sample in `src/lib/data.ts`, or insert rows into `Resource` with any PostgreSQL client. The categories and difficulties are plain text columns; the lists the interface offers are in `src/lib/types.ts` and `src/lib/resources.ts`.
-- **A new field:** add it to `src/prisma/contract.prisma`, then run `bun run contract:emit`, `bun run migration:plan --name <name>` and `bun run db:migrate`. The next deploy applies the migration.
+- **A new field:** add it to `src/prisma/contract.prisma`, then run `bun run contract:emit`, `bun run migration:plan --name <name>`, `bun run prisma migration ref set production <migration-directory>` and `bun run db:migrate`. The next deploy applies the migration.
 - **A sort control:** to sort by stars or date, order by that column and then by `id` (`.orderBy([(r) => r.stars.desc(), (r) => r.id.asc()])`), pass both values in the cursor, and add an index on the same columns. Keeping `id` as the last sort key is what keeps pagination exact.
 - **Your branding:** the name, metadata and JSON-LD in `src/app/layout.tsx` and `src/components/common/structured-data.tsx` describe DevShelf. Set `NEXT_PUBLIC_SITE_URL` to your own address, or edit them.
 - **The newsletter form** in `src/components/features/resources/newsletter-section.tsx` is a placeholder: it validates the address and shows a confirmation, but stores nothing. Connect it to your email provider or remove it.

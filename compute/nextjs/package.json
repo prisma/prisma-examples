@@ -14,33 +14,32 @@
     "db:seed": "tsx src/prisma/seed.ts",
     "compute:login": "prisma auth login",
     "compute:database:create": "prisma postgres create prisma-compute-nextjs --branch main",
-    "compute:connect": "prisma git connect",
     "compute:open": "prisma service open"
   },
   "dependencies": {
-    "@prisma/composer": "0.38.0",
-    "@prisma/composer-prisma-cloud": "0.38.0",
-    "@prisma/orm-postgres": "8.0.0-rc.23",
+    "@prisma/composer": "0.42.0",
+    "@prisma/composer-prisma-cloud": "0.42.0",
+    "@prisma/orm-postgres": "8.0.0-rc.28",
     "dotenv": "17.4.2",
-    "next": "16.2.7",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "temporal-polyfill": "1.0.5"
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "temporal-polyfill": "1.0.9"
   },
   "devDependencies": {
-    "@types/node": "24.12.4",
-    "@types/react": "19.2.16",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.2.3",
-    "alchemy": "2.0.0-beta.84",
-    "prisma": "8.0.0-rc.33",
-    "tsx": "4.22.4",
-    "typescript": "5.9.3"
+    "alchemy": "2.0.0-beta.87",
+    "prisma": "8.0.0-rc.42",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3"
   },
   "overrides": {
-    "effect": "4.0.5",
-    "@effect/platform-bun": "4.0.5",
-    "@effect/platform-node": "4.0.5",
-    "@effect/platform-node-shared": "4.0.5",
-    "@effect/vitest": "4.0.5"
+    "effect": "4.1.4",
+    "@effect/platform-bun": "4.1.4",
+    "@effect/platform-node": "4.1.4",
+    "@effect/platform-node-shared": "4.1.4",
+    "@effect/vitest": "4.1.4"
   }
 }

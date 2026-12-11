@@ -27,34 +27,34 @@ available at [http://localhost:8080/api/users](http://localhost:8080/api/users).
 
 ## Deploy to Prisma Compute
 
-Connect this repository to Prisma Cloud, then push the branch. The included
-GitHub Actions workflow runs Composer, which provisions Prisma Postgres,
-applies the Prisma 8 contract, and deploys the Hono service.
+Import this repository in the [Prisma Console](https://console.prisma.io)
+and choose Prisma Builds. Every push then deploys: the default branch to
+production, every other branch to a preview named after it. Composer provisions
+Prisma Postgres, applies the Prisma 8 contract, and deploys the Hono service.
 
 The first deploy creates the database in `us-east-1`. To use another region,
 change `prismaCloud({ region })` in `prisma.config.ts` before the first deploy.
 
-```bash
-bun run compute:connect
-```
-
 When you change `src/prisma/contract.prisma`, emit the updated contract and
-author a migration before pushing:
+author a migration before pushing. A production deploy migrates to the
+`production` ref (`migrations/app/refs/production.json`), so point it at the
+new migration; previews migrate to the emitted contract:
 
 ```bash
 bun run contract:emit
 bun run migration:plan --name describe-the-change
+bun run prisma migration ref set production <migration-directory>
 bun run db:update
 ```
 
-After connecting, open the running service with:
+After the first deploy, open the running service with:
 
 ```bash
 bun run compute:open
 ```
 
-Each push runs the `prisma-deploy` workflow in GitHub Actions, and the build
-log is in that workflow run. To read the logs of the running service, run:
+To read the build log of a push, run `bunx prisma build list` and
+`bunx prisma build logs <id>`. To read the logs of the running service, run:
 
 ```bash
 bunx prisma service logs

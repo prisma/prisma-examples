@@ -12,8 +12,8 @@ Composer.
 | [`room-booking-prisma-template`](./room-booking-prisma-template) | Next.js room booking app: Resource Scheduler timeline, row locks and an exclusion constraint against double booking. |
 | [`scalable-indexing-platform-template`](./scalable-indexing-platform-template) | Next.js resource directory (DevShelf): full-text search, filters, cursor pagination and batched bulk seeding. |
 
-Each example includes a Composer module and a GitHub Actions deployment
-workflow. The database-backed examples also include a Prisma 8 contract,
+Each example includes a Composer module, and deploys on every push once its
+repository is imported in the Prisma Console with Prisma Builds. The database-backed examples also include a Prisma 8 contract,
 generated typed client metadata, and seed data.
 Deploy the companion Console change before publishing these templates so the
 one-click flow can validate and copy their Composer files.
@@ -21,6 +21,5 @@ one-click flow can validate and copy their Composer files.
 The templates pin the released toolchain as exact versions. The consolidated
 `prisma` CLI, a Prisma 8 release candidate published on the `latest` npm tag,
 runs every ORM and cloud script. Each template carries `prisma` as a
-devDependency, and `prisma/cloud-deploy-action` deploys with that installed
-version, so deploys run the exact version each app depends on. These pins can
+devDependency, and Prisma Builds deploys with that installed version, so deploys run the exact version each app depends on. These pins can
 move to stable releases once Prisma 8 reaches general availability.

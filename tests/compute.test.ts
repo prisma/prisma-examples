@@ -23,11 +23,11 @@ const packageManager = 'bun@1.3.14'
 // on; @prisma/orm-postgres is the peer @prisma/composer-prisma-cloud requires.
 // alchemy and effect must be the versions this Composer release pins.
 const toolchain = {
-  composer: '0.38.0',
-  prisma: '8.0.0-rc.33',
-  ormPostgres: '8.0.0-rc.23',
-  alchemy: '2.0.0-beta.84',
-  effect: '4.0.5',
+  composer: '0.42.0',
+  prisma: '8.0.0-rc.42',
+  ormPostgres: '8.0.0-rc.28',
+  alchemy: '2.0.0-beta.87',
+  effect: '4.1.4',
 }
 // Every package that pulls effect in must resolve to the one pinned version.
 const effectPackages = [
@@ -255,16 +255,10 @@ describe('Prisma Compute examples', () => {
         expect(packageJson.scripts?.['contract:emit']).toBeUndefined()
       }
 
-      const workflowPath = path.join(
-        templateDirectory,
-        '.github/workflows/prisma-deploy.yml',
-      )
-      const workflowContents = await readFile(workflowPath, 'utf8')
-      expect(workflowContents).toMatch(/prisma\/cloud-deploy-action@v1$/m)
-      expect(workflowContents).toContain('id-token: write')
-      expect(workflowContents).toContain(
-        "prisma-deploy-${{ github.event_name == 'delete' && github.event.ref || github.ref_name }}",
-      )
+      // Prisma Builds deploys every push, so a deploy workflow would deploy each push twice.
+      await expect(
+        readdir(path.join(templateDirectory, '.github/workflows')),
+      ).rejects.toThrow()
 
       const computeScripts = Object.entries(packageJson.scripts ?? {}).filter(
         ([name]) => name.startsWith('compute:'),
@@ -273,8 +267,8 @@ describe('Prisma Compute examples', () => {
         communityTemplateIds.has(template.id)
           ? 0
           : databaseTemplateIds.has(template.id)
-            ? 4
-            : 3,
+            ? 3
+            : 2,
       )
       for (const [, command] of computeScripts) {
         expect(command).toMatch(/^prisma /)
