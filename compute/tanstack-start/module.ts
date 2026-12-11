@@ -10,7 +10,6 @@ export default appRoot('prisma-compute-tanstack-start', ({ environment, provisio
       name: 'database',
       contract: databaseContract,
       config: 'prisma.config.ts',
-      // Production migrates to the committed `production` ref; previews to the emitted contract.
       targetRef: resolve([environment.name], ([name]) =>
         name === 'production' ? 'production' : '@contract',
       ),
