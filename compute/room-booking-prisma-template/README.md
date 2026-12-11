@@ -83,7 +83,7 @@ Use `.env.local`, not `.env`: `next build` copies `.env` into the bundle that a 
 The **Deploy with Prisma** button above copies this repository to your GitHub account and deploys the copy with its own database. 
 To deploy your own clone, import it in the [Prisma Console](https://console.prisma.io) and choose Prisma Builds. Every push then deploys: the default branch to production, any other branch to a preview named after it.
 
-A deploy creates the Prisma project (named after the module in `module.ts`) if it does not exist, provisions a Prisma Postgres database, applies the migrations in `migrations/`, deploys the app and prints its URL; for a push, the URL is in the build log (`bunx prisma build list`, then `bunx prisma build logs <id>`). The first visit seeds the demo data. Later deploys apply only what changed.
+A deploy creates the Prisma project (named after the module in `module.ts`) if it does not exist, provisions a Prisma Postgres database, applies the migrations in `migrations/`, deploys the app and prints its URL; for a push, the build and the URL are in the Prisma Console. The first visit seeds the demo data. Later deploys apply only what changed.
 
 - **Region:** the first deploy creates the project in `us-east-1`. To use another region, change `prismaCloud({ region })` in `prisma.config.ts` **before** the first deploy; it cannot change later.
 - **Previews:** push a branch to get an isolated copy with its own empty database. Without GitHub: `bun run build && bunx prisma deploy --environment my-branch`.
