@@ -56,8 +56,8 @@ After the first deploy, open the running service with:
 bun run compute:open
 ```
 
-Each push shows as a build in the Prisma Console; `bunx prisma build list`
-lists them with their state. To read the logs of the running service, run:
+Each push shows as a build in the Prisma Console. To read the logs of the
+running service, run:
 
 ```bash
 bunx prisma service logs

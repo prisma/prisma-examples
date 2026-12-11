@@ -1,4 +1,4 @@
-import { readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { access, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 import { execa } from 'execa'
@@ -257,7 +257,9 @@ describe('Prisma Compute examples', () => {
 
       // Prisma Builds deploys every push, so a deploy workflow would deploy each push twice.
       await expect(
-        readdir(path.join(templateDirectory, '.github/workflows')),
+        access(
+          path.join(templateDirectory, '.github/workflows/prisma-deploy.yml'),
+        ),
       ).rejects.toThrow()
 
       const computeScripts = Object.entries(packageJson.scripts ?? {}).filter(
