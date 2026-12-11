@@ -14,30 +14,29 @@
     "db:seed": "tsx src/prisma/seed.ts",
     "compute:login": "prisma auth login",
     "compute:database:create": "prisma postgres create prisma-compute-hono --branch main",
-    "compute:connect": "prisma git connect",
     "compute:open": "prisma service open"
   },
   "dependencies": {
-    "@hono/node-server": "2.0.4",
-    "@prisma/composer": "0.38.0",
-    "@prisma/composer-prisma-cloud": "0.38.0",
-    "@prisma/orm-postgres": "8.0.0-rc.23",
+    "@hono/node-server": "2.1.11",
+    "@prisma/composer": "0.42.0",
+    "@prisma/composer-prisma-cloud": "0.42.0",
+    "@prisma/orm-postgres": "8.0.0-rc.28",
     "dotenv": "17.4.2",
-    "hono": "4.12.34",
-    "temporal-polyfill": "1.0.5"
+    "hono": "5.0.1",
+    "temporal-polyfill": "1.0.9"
   },
   "devDependencies": {
-    "@types/node": "24.12.4",
-    "alchemy": "2.0.0-beta.84",
-    "prisma": "8.0.0-rc.33",
-    "tsx": "4.22.4",
-    "typescript": "5.9.3"
+    "@types/node": "24.19.5",
+    "alchemy": "2.0.0-beta.87",
+    "prisma": "8.0.0-rc.42",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3"
   },
   "overrides": {
-    "effect": "4.0.5",
-    "@effect/platform-bun": "4.0.5",
-    "@effect/platform-node": "4.0.5",
-    "@effect/platform-node-shared": "4.0.5",
-    "@effect/vitest": "4.0.5"
+    "effect": "4.1.4",
+    "@effect/platform-bun": "4.1.4",
+    "@effect/platform-node": "4.1.4",
+    "@effect/platform-node-shared": "4.1.4",
+    "@effect/vitest": "4.1.4"
   }
 }

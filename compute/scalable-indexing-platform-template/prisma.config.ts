@@ -1,5 +1,5 @@
 import { definePrismaConfig } from "prisma/config";
-import { defineConfig as ormConfig } from "@prisma/orm-postgres/config";
+import { defineConfig as ormConfig, postgres17, postgresDriver } from "@prisma/orm-postgres/config";
 import { defineConfig as composer } from "@prisma/composer/config";
 import { nodeBuild } from "@prisma/composer/node/control";
 import { nextjsBuild } from "@prisma/composer/nextjs/control";
@@ -21,7 +21,10 @@ export default definePrismaConfig({
     agents: [],
   },
   orm: ormConfig({
-    contract: "./src/prisma/contract.prisma",
+    contract: {
+      path: "./src/prisma/contract.prisma",
+      requiredCapabilities: [...postgres17, ...postgresDriver],
+    },
     db: {
       connection: process.env.DATABASE_URL!,
     },

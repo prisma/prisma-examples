@@ -1,8 +1,8 @@
-import { module } from '@prisma/composer'
+import { appRoot } from '@prisma/composer'
 
 import service from './src/service.ts'
 
-export default module('prisma-compute-personal-site', ({ provision }) => {
+export default appRoot('prisma-compute-personal-site', ({ provision }) => {
   provision(service, {
     id: 'web',
     deps: {},

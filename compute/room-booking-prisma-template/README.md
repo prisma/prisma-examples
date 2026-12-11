@@ -80,24 +80,13 @@ Use `.env.local`, not `.env`: `next build` copies `.env` into the bundle that a 
 
 ## Deploy to Prisma Compute
 
-The **Deploy with Prisma** button above copies this repository to your GitHub account and deploys the copy with its own database. If the copy's first `prisma-deploy` run is green but deploys nothing, see [Troubleshooting](#troubleshooting).
+The **Deploy with Prisma** button above copies this repository to your GitHub account and deploys the copy with its own database. 
+To deploy your own clone, import it in the [Prisma Console](https://console.prisma.io) and choose Prisma Builds. Every push then deploys: the default branch to production, any other branch to a preview named after it.
 
-To deploy your own clone, connect it to a Prisma project once, then push. The included `prisma-deploy` workflow (`.github/workflows/prisma-deploy.yml`) deploys every push: the default branch to production, any other branch to a preview named after it.
-
-```bash
-bunx prisma auth login                                 # once; opens the browser
-bun run deploy                                         # first deploy: creates the project
-bunx prisma project link room-booking-prisma-template  # point this folder at that project
-bunx prisma git connect                                # connect this repository (its origin remote)
-git push                                               # from now on, GitHub Actions deploys
-```
-
-`git connect` installs the Prisma GitHub App on the repository if needed, and needs an interactive terminal. Importing the repository in the [Prisma Console](https://console.prisma.io) instead creates the project and connects it in one step.
-
-A deploy creates the Prisma project (named after the module in `module.ts`) if it does not exist, provisions a Prisma Postgres database, applies the migrations in `migrations/`, deploys the app and prints its URL; on GitHub, the URL is in the workflow run's log. The first visit seeds the demo data. Later deploys apply only what changed.
+A deploy creates the Prisma project (named after the module in `module.ts`) if it does not exist, provisions a Prisma Postgres database, applies the migrations in `migrations/`, deploys the app and prints its URL; for a push, the build and the URL are in the Prisma Console. The first visit seeds the demo data. Later deploys apply only what changed.
 
 - **Region:** the first deploy creates the project in `us-east-1`. To use another region, change `prismaCloud({ region })` in `prisma.config.ts` **before** the first deploy; it cannot change later.
-- **Previews:** push a branch to get an isolated copy with its own empty database; deleting the branch removes it. Without GitHub: `bun run build && bunx prisma deploy --environment my-branch`. Branch previews and teardown from GitHub Actions do not work yet: `prisma/cloud-deploy-action` v1.10.0 passes `--stage`, which `prisma` 8.0.0-rc.33 refuses. Deploys of the default branch work. The workflow uses `@v1`, so it picks up the fixed release when it ships.
+- **Previews:** push a branch to get an isolated copy with its own empty database. Without GitHub: `bun run build && bunx prisma deploy --environment my-branch`.
 - **Without a push:** `bun run deploy` ships the current checkout to production from your machine.
 - **Logs and rollback:** `bunx prisma service logs app` or `bunx prisma service version rollback app --to <id> --confirm <id>`, from a folder linked with `bunx prisma project link room-booking-prisma-template`.
 
@@ -109,7 +98,7 @@ There is no `prisma.compute.ts` or `compute:deploy` script. That was the Prisma 
 | --- | --- | --- |
 | `DATABASE_URL` | `.env.local`, local only | The database for `bun run dev`, `bun run db:*`. Not used on Prisma Compute, where the app gets its database from Composer (`service.load()`). |
 | `TEST_DATABASE_URL` | shell or `.env.local` | A disposable PostgreSQL database for the integration tests. |
-| `PRISMA_SERVICE_TOKEN` | CI secrets only | To run `prisma deploy` in CI without a connected repository: another CI system, or the `prisma-deploy` workflow before the repository is connected (see Troubleshooting). Add `PRISMA_WORKSPACE_ID` only when the token can see more than one workspace. |
+| `PRISMA_SERVICE_TOKEN` | CI secrets only | To run `prisma deploy` from a CI system without a connected repository. Add `PRISMA_WORKSPACE_ID` only when the token can see more than one workspace. |
 
 **Host and port:** the app needs no settings. Prisma Compute sets `PORT`, and the Next.js standalone server it runs listens on `PORT` and on `HOSTNAME`, which defaults to `0.0.0.0` (all interfaces), as Compute requires. Do not add `HOSTNAME` or `HOST` to the project's environment variables: a server bound to `localhost` deploys fine but cannot be reached.
 
@@ -184,7 +173,7 @@ They apply the migrations, then check create, move and cancel, 25 simultaneous b
 - **Your office:** set `OFFICE_TIME_ZONE`, `OPEN_HOUR`, `CLOSE_HOUR` and `SLOT_MINUTES` in `src/lib/office.ts`. The grid, the red footprint and the server follow.
 - **Your rooms:** edit the demo data in `src/prisma/seed.ts` (then `bun run db:seed --reset` locally), or insert rows into `Room` with any PostgreSQL client.
 - **A new rule** (a maximum length, a room only some people may book, no weekends): add it to `checkBookingRules` in `src/lib/rules.ts` with a message in `describeViolation`. The browser shows it as a red footprint and the server enforces it. Keep rules independent of the machine's time zone: read times with `utcToZoned(date, OFFICE_TIME_ZONE)`, never `date.getHours()`.
-- **A new field** (attendees, a description): add it to `src/prisma/contract.prisma`, run `bun run contract:emit`, `bun run migration:plan --name <name>` and `bun run db:migrate`, then add it to `src/lib/validation.ts`, the API types and the dialog. The next deploy applies the migration.
+- **A new field** (attendees, a description): add it to `src/prisma/contract.prisma`, run `bun run contract:emit`, `bun run migration:plan --name <name>`, `bun run prisma migration ref set production <migration-directory>` and `bun run db:migrate`, then add it to `src/lib/validation.ts`, the API types and the dialog. The next deploy applies the migration.
 - **Sign-in:** there is none in v1, so anyone who can reach the app can book, move and cancel anything. Add authentication (for example [Auth.js](https://www.prisma.io/docs/guides/authentication/authjs/nextjs) or [Better Auth](https://www.prisma.io/docs/guides/authentication/better-auth/nextjs)), check the user in each route handler under `src/app/api/bookings/`, store the owner on `Booking`, and let people change only their own bookings.
 - **Recurring bookings:** Resource Scheduler expands a `recurrence` on an event; store the rule next to the booking and check occurrences with `expandEvents` on the server. See [Recurring events](https://resource-scheduler-docs.vercel.app/guides/recurring-events/).
 - **Several offices:** give `Room` a time zone and pass it to the rules and the `timeZone` prop per office.
@@ -193,17 +182,6 @@ They apply the migrations, then check create, move and cancel, 25 simultaneous b
 
 - **`alchemy: node <version> is not supported (module.registerHooks needs node 22.15+, 23.5+, or 24+)`** from `bun run dev:composer` or `bun run deploy`: switch to Node 24 (`nvm use`, the repository has an `.nvmrc`).
 - **`local dev is not supported on Windows yet`** (`DEV.PLATFORM_UNSUPPORTED`) from `bun run dev:composer`: Prisma's local emulator does not run on Windows. Run it in WSL or a Linux container, or use `bun run dev` with a `DATABASE_URL`.
-- **The `prisma-deploy` run is green but nothing deployed** (its log shows `skipped-no-credential` and "This repository is not connected to a Prisma workspace"): the repository is not connected to a Prisma project, so the workflow gets no credential. Connect the repository as in [Deploy to Prisma Compute](#deploy-to-prisma-compute) and push again, or deploy with a service token: create one in the Prisma Console, add it as the Actions secret `PRISMA_SERVICE_TOKEN`, pass it to the deploy step in `.github/workflows/prisma-deploy.yml` (the secret alone is not enough: a re-run without the `env:` lines still skips), and push:
-
-  ```yaml
-        - uses: prisma/cloud-deploy-action@v1
-          with:
-            build-command: bun run build
-          env:
-            PRISMA_SERVICE_TOKEN: ${{ secrets.PRISMA_SERVICE_TOKEN }}
-  ```
-
-  The token can deploy anything in the workspace, so keep it in secrets only. Once that deploy has created the project, `bunx prisma project link room-booking-prisma-template` and `bunx prisma git connect` switch the workflow to deploys without a token; then remove the `env:` lines and the secret.
 - **The deployed URL answers 504:** `next.config.ts` must keep `output: "standalone"`.
 - **`HostedStateBootstrapError` on deploy:** a project with the module's name already exists in your workspace and was created from another checkout. Rename the module in `module.ts`, or deploy with `--name <unique-name>`.
 - **The integration tests are skipped:** set `TEST_DATABASE_URL` (see Tests).

@@ -1,10 +1,10 @@
-import { module } from "@prisma/composer";
+import { appRoot, resolve } from "@prisma/composer";
 import { postgres } from "@prisma/composer-prisma-cloud/orm";
 
 import { appContract } from "./src/prisma/composer.ts";
 import app from "./service.ts";
 
-export default module("dev-shelf-frontend", ({ provision }) => {
+export default appRoot("dev-shelf-frontend", ({ environment, provision }) => {
   // A Prisma Postgres database per deploy. Composer applies the committed
   // migrations in ./migrations before the app starts.
   const database = provision(
@@ -12,6 +12,9 @@ export default module("dev-shelf-frontend", ({ provision }) => {
       name: "database",
       contract: appContract,
       config: "./prisma.config.ts",
+      targetRef: resolve([environment.name], ([name]) =>
+        name === "production" ? "production" : "@contract",
+      ),
     }),
     { id: "database" },
   );
