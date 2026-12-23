@@ -21,26 +21,33 @@ bun install
 
 > Alternatively clone this repo and run `bun install` inside `prisma-examples/orm/hono`.
 
-### 2. Configure `DATABASE_URL`
+### 2. Create a database
 
-Create a Postgres database (Prisma Postgres, Supabase, Railway, Docker, etc.) and copy the direct connection string:
-
-```
-postgresql://USER:PASSWORD@HOST:PORT/DATABASE?sslmode=require
-```
-
-Create a `.env` file in the project root and add the URL:
+Create a temporary [Prisma Postgres](https://www.prisma.io/docs/postgres) database. You don't need an account:
 
 ```bash
-touch .env
-
-# .env
-DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require"
+npx create-db@latest --env .env
 ```
+
+This writes the connection string to `.env` as `DATABASE_URL`. If `.env` already has a `DATABASE_URL`, the command replaces it, so save the old value first if you still need it.
+
+The database is deleted after 72 hours unless you claim it. To keep it, open the claim link that the command prints and sign in with a free Prisma account.
+
+<details><summary><strong>Alternative:</strong> Use your Prisma account or your own PostgreSQL database</summary>
+
+With a Prisma account, create a database in the [Prisma Console](https://console.prisma.io). Copy the direct connection string, which starts with `postgres://` or `postgresql://`, or take the one of your own PostgreSQL database. Then add it to `.env`:
+
+```bash
+# .env
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
+```
+
+</details>
 
 ### 3. Migrate & seed the database
 
 ```bash
+bunx prisma generate
 bunx prisma migrate dev --name init
 bunx prisma db seed
 ```

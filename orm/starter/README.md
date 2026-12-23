@@ -41,20 +41,28 @@ npm install
 
 </details>
 
-### 2. Configure environment variables
+### 2. Create a database
 
-Create a `.env` in the root of the project directory:
+Create a temporary [Prisma Postgres](https://www.prisma.io/docs/postgres) database. You don't need an account:
 
 ```bash
-touch .env
+npx create-db@latest --env .env
 ```
 
-Now, open the `.env` file and update the `DATABASE_URL` environment variables with the values of your connection string:
+This writes the connection string to `.env` as `DATABASE_URL`. If `.env` already has a `DATABASE_URL`, the command replaces it, so save the old value first if you still need it.
+
+The database is deleted after 72 hours unless you claim it. To keep it, open the claim link that the command prints and sign in with a free Prisma account.
+
+<details><summary><strong>Alternative:</strong> Use your Prisma account or your own PostgreSQL database</summary>
+
+With a Prisma account, create a database in the [Prisma Console](https://console.prisma.io). Copy the direct connection string, which starts with `postgres://` or `postgresql://`, or take the one of your own PostgreSQL database. Then add it to `.env`:
 
 ```bash
 # .env
-DATABASE_URL="postgresql://user:password@host:port/database"
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
 ```
+
+</details>
 
 ### 3. Run a database migration to create the `User` table
 
@@ -64,7 +72,11 @@ The Prisma schema file contains a single `User` model. You can map this model to
 npx prisma migrate dev --name init
 ```
 
-You now have an empty `User` table in your database.
+You now have an empty `User` table in your database. Next, generate Prisma Client:
+
+```bash
+npx prisma generate
+```
 
 ### 4. Run a Prisma operation
 

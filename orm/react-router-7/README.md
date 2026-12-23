@@ -35,23 +35,42 @@ npm install
 
 </details>
 
-### 2. Create a Prisma Postgres instance
+### 2. Create a Prisma Postgres database
 
-This example uses a [Prisma Postgres](https://prisma.io/postgres) database by default. To get started with the project, you will need to setup a Prisma Postgres connection string:
+Create a temporary [Prisma Postgres](https://www.prisma.io/docs/postgres) database. You don't need an account:
 
-1. Set up a new Prisma Postgres instance in the [Prisma Data Platform Console](https://console.prisma.io) and copy the database connection URL.
+```
+npx create-db@latest --env .env
+```
 
-2. Add your database url to the `.env`
+This writes the connection string to `.env` as `DATABASE_URL`. If `.env` already has a `DATABASE_URL`, the command replaces it, so save the old value first if you still need it.
 
-That's it, your project is now configured to use Prisma Postgres!
+The database is deleted after 72 hours unless you claim it. To keep it, open the claim link that the command prints and sign in with a free Prisma account.
+
+<details><summary><strong>Alternative:</strong> Use your Prisma account or your own PostgreSQL database</summary>
+
+With a Prisma account, create a database in the [Prisma Console](https://console.prisma.io). Copy the direct connection string, which starts with `postgres://` or `postgresql://`, or take the one of your own PostgreSQL database. Then add it to `.env`:
+
+```bash
+# .env
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
+```
+
+</details>
 
 
-### 3. Generate Prisma Client
+### 3. Generate Prisma Client and create the tables
 
 Run the following command to generate the Prisma Client. This is what you will be using to interact with your database.
 
 ```
 npx prisma generate
+```
+
+Then create the tables in your database:
+
+```
+npx prisma migrate dev --name init
 ```
 
 ### 4. Start the React Router 7 server
