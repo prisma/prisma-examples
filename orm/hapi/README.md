@@ -37,13 +37,15 @@ npm install
 
 ### 2. Create and seed the database
 
-Create a temporary [Prisma Postgres](https://www.prisma.io/docs/postgres) database. You don't need an account:
+Create a temporary [Prisma Postgres](https://www.prisma.io/docs/postgres) database. You don't need an account.
+
+If `.env` already has a `DATABASE_URL` or `CLAIM_URL` that you still need, save it somewhere else first, because this command replaces both:
 
 ```terminal
 npx create-db@latest --env .env
 ```
 
-This writes the connection string to `.env` as `DATABASE_URL`. The command also writes `CLAIM_URL`. If `.env` already has these values, the command replaces them, so save the old ones first if you still need them.
+The command writes the connection string to `.env` as `DATABASE_URL`, and the claim link as `CLAIM_URL`.
 
 The database is deleted after 72 hours unless you claim it. To keep it, open the claim link that the command prints and sign in with a free Prisma account.
 
