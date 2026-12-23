@@ -72,7 +72,7 @@ Run the following command to create tables in your database. This creates the `U
 npx prisma migrate dev --name init
 ```
 
-Execute the seed file in [`prisma/seed.ts`](./prisma/seed.ts) to populate your database with some sample data, by running:
+Execute the seed file in [`prisma/seed.ts`](./prisma/seed.ts) to populate your database with some sample data. The seed first deletes all existing `User` rows:
 
 ```terminal
 npx prisma db seed

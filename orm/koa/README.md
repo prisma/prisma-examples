@@ -84,7 +84,7 @@ const pool = new PrismaPg({ connectionString: process.env.DATABASE_URL! })
 const prisma = new PrismaClient({ adapter: pool })
 ```
 
-Execute the seed file in [`prisma/seed.ts`](./prisma/seed.ts) to populate your database with some sample data, by running:
+Execute the seed file in [`prisma/seed.ts`](./prisma/seed.ts) to populate your database with some sample data. The seed first deletes all existing `User` and `Post` rows:
 
 ```terminal
 npx prisma db seed
