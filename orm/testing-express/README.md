@@ -80,7 +80,7 @@ npx prisma db seed
 
 ### 3. Start the REST API server
 
-Rename the `.env.example` to `.env` and execute this command to start the server:
+Execute this command to start the server:
 
 ```
 npm run dev
