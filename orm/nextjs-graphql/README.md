@@ -52,13 +52,13 @@ Create a temporary [Prisma Postgres](https://www.prisma.io/docs/postgres) databa
 npx create-db@latest --env .env
 ```
 
-This writes the connection string to `.env` as `DATABASE_URL`. If `.env` already has a `DATABASE_URL`, the command replaces it, so save the old value first if you still need it.
+This writes the connection string to `.env` as `DATABASE_URL`. The command also writes `CLAIM_URL`. If `.env` already has these values, the command replaces them, so save the old ones first if you still need them.
 
 The database is deleted after 72 hours unless you claim it. To keep it, open the claim link that the command prints and sign in with a free Prisma account.
 
 <details><summary><strong>Alternative:</strong> Use your Prisma account or your own PostgreSQL database</summary>
 
-With a Prisma account, run `npx prisma init --db`. It works with the Prisma 7 version in this example, but Prisma 8 no longer has the `--db` flag. You can also create a database in the [Prisma Console](https://console.prisma.io). Copy the direct connection string, which starts with `postgres://` or `postgresql://`, or take the one of your own PostgreSQL database. Then add it to `.env`:
+With a Prisma account, run `npx prisma init --db`. It works with the Prisma 7 version in this example, but Prisma 8 no longer has the `--db` flag. You can also create a database in the [Prisma Console](https://console.prisma.io). Copy the direct connection string, which starts with `postgres://` or `postgresql://`, or take the one of your own PostgreSQL database. Use an empty database, because the commands below can delete existing data. Then add the connection string to `.env`:
 
 ```bash
 # .env
