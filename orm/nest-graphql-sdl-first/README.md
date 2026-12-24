@@ -59,7 +59,7 @@ The database is deleted after 72 hours unless you claim it. To keep it, open the
 
 <details><summary><strong>Alternative:</strong> Use your Prisma account or your own PostgreSQL database</summary>
 
-With a Prisma account, create a database in the [Prisma Console](https://console.prisma.io). Copy the direct connection string, which starts with `postgres://` or `postgresql://`, or take the one of your own PostgreSQL database. Use an empty database, because the commands below can delete existing data. The database user needs permission to create databases, because `prisma migrate dev` creates a temporary shadow database. Then add the whole connection string to `.env`, including its `sslmode` setting if it has one:
+With a Prisma account, create a database in the [Prisma Console](https://console.prisma.io). Copy the direct connection string, which starts with `postgres://` or `postgresql://`, or take the one of your own PostgreSQL database. Use an empty database, because the commands below can delete existing data. The database user needs permission to create databases, because `prisma migrate dev` creates a temporary shadow database. Then add the whole connection string to `.env`. For a remote database, it needs a setting that requires TLS, such as `sslmode=require`:
 
 ```bash
 # .env
