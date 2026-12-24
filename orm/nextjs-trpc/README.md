@@ -57,7 +57,7 @@ If `.env` already has a `DATABASE_URL` or `CLAIM_URL` that you still need, save 
 npx create-db@latest --env .env
 ```
 
-The command writes the connection string to `.env` as `DATABASE_URL`, and the claim link as `CLAIM_URL`.
+The command writes the connection string to `.env` as `DATABASE_URL`, and the claim link as `CLAIM_URL`. If your shell also sets `DATABASE_URL`, unset it, because it takes priority over `.env`.
 
 The database is deleted after 72 hours unless you claim it. To keep it, open the claim link that the command prints and sign in with a free Prisma account.
 
