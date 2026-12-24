@@ -23,22 +23,30 @@ bun install
 
 > Alternatively clone this repo and run `bun install` inside `prisma-examples/orm/elysia`.
 
-### 2. Configure `DATABASE_URL`
+### 2. Create a database
 
-Create a Postgres database (Prisma Postgres, Supabase, Railway, Docker, etc.) and copy the direct connection string:
+Create a temporary [Prisma Postgres](https://www.prisma.io/docs/postgres) database. You don't need an account.
 
-```
-postgresql://USER:PASSWORD@HOST:PORT/DATABASE?sslmode=require
-```
-
-Create a `.env` file in the project root and add the URL:
+If you already have an `.env` file, save a copy first. This command replaces `DATABASE_URL`, `DATABASE_URL_POOLED`, `CLAIM_URL` and `DATABASE_EXPIRES_AT` in it:
 
 ```bash
-touch .env
-
-# .env
-DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require"
+npx create-db@latest --env .env
 ```
+
+The command writes the connection string to `.env` as `DATABASE_URL`, and the claim link as `CLAIM_URL`. If your shell also sets `DATABASE_URL`, unset it, because it takes priority over `.env`.
+
+The database is deleted after 72 hours unless you claim it. To keep it, open the claim link that the command prints and sign in with a free Prisma account.
+
+<details><summary><strong>Alternative:</strong> Use your Prisma account or your own PostgreSQL database</summary>
+
+With a Prisma account, create a database in the [Prisma Console](https://console.prisma.io). Copy the direct connection string, which starts with `postgres://` or `postgresql://`, or take the one of your own PostgreSQL database. Use an empty database, because the commands below can delete existing data. The database user needs permission to create databases, because `prisma migrate dev` creates a temporary shadow database. Then add the whole connection string to `.env`. For a remote database, it needs a setting that requires TLS, such as `sslmode=require`:
+
+```bash
+# .env
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE?sslmode=require"
+```
+
+</details>
 
 ### 3. Generate Prisma Client & Prismabox models, migrate & seed the database
 

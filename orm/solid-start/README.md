@@ -35,23 +35,50 @@ npm install
 
 </details>
 
-### 2. Create a Prisma Postgres instance
+### 2. Create a Prisma Postgres database
 
-This example uses a [Prisma Postgres](https://prisma.io/postgres) database by default. To get started with the project, you will need to setup a Prisma Postgres connection string:
+Create a temporary [Prisma Postgres](https://www.prisma.io/docs/postgres) database. You don't need an account.
 
-1. Set up a new Prisma Postgres instance in the [Prisma Data Platform Console](https://console.prisma.io) and copy the database connection URL.
+If you already have an `.env` file, save a copy first. This command replaces `DATABASE_URL`, `DATABASE_URL_POOLED`, `CLAIM_URL` and `DATABASE_EXPIRES_AT` in it:
 
-2. Add your database url to the `.env`
+```
+npx create-db@latest --env .env
+```
 
-That's it, your project is now configured to use Prisma Postgres!
+The command writes the connection string to `.env` as `DATABASE_URL`, and the claim link as `CLAIM_URL`. If your shell also sets `DATABASE_URL`, unset it, because it takes priority over `.env`.
+
+The database is deleted after 72 hours unless you claim it. To keep it, open the claim link that the command prints and sign in with a free Prisma account.
+
+<details><summary><strong>Alternative:</strong> Use your Prisma account or your own PostgreSQL database</summary>
+
+With a Prisma account, create a database in the [Prisma Console](https://console.prisma.io). Copy the direct connection string, which starts with `postgres://` or `postgresql://`, or take the one of your own PostgreSQL database. Use an empty database, because the commands below can delete existing data. The database user needs permission to create databases, because `prisma migrate dev` creates a temporary shadow database. Then add the whole connection string to `.env`. For a remote database, it needs a setting that requires TLS, such as `sslmode=require`:
+
+```bash
+# .env
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
+```
+
+</details>
 
 
-### 3. Generate Prisma Client
+### 3. Generate Prisma Client and create the tables
 
 Run the following command to generate the Prisma Client. This is what you will be using to interact with your database.
 
 ```
 npx prisma generate
+```
+
+Then create the tables in your database:
+
+```
+npx prisma migrate dev --name init
+```
+
+Add the sample data:
+
+```
+npx prisma db seed
 ```
 
 ### 4. Start the SolidStart server

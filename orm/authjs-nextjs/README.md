@@ -38,23 +38,30 @@ npm install
 
 Rename `.env.example` to `.env`
 
-### 2. Create a Prisma Postgres instance
+### 2. Create a Prisma Postgres database
 
-This example uses a [Prisma Postgres](https://prisma.io/postgres) database by default. To get started with the project, you will need to setup a Prisma Postgres connection string:
+Create a temporary [Prisma Postgres](https://www.prisma.io/docs/postgres) database. You don't need an account.
 
-#### Option 1. Use the Prisma Data Platform Console
+If you already have an `.env` file, save a copy first. This command replaces `DATABASE_URL`, `DATABASE_URL_POOLED`, `CLAIM_URL` and `DATABASE_EXPIRES_AT` in it:
 
-1. Set up a new Prisma Postgres instance in the [Prisma Data Platform Console](https://console.prisma.io) and copy the database connection URL.
+```
+npx create-db@latest --env .env
+```
 
-2. Add your database url to the `.env`
+The command writes the connection string to `.env` as `DATABASE_URL`, and the claim link as `CLAIM_URL`. If your shell also sets `DATABASE_URL`, unset it, because it takes priority over `.env`.
 
-#### Option 2. Use `npx create-db`
+The database is deleted after 72 hours unless you claim it. To keep it, open the claim link that the command prints and sign in with a free Prisma account.
 
-1. Run `npx create-db@latest` in your terminal.
+<details><summary><strong>Alternative:</strong> Use your Prisma account or your own PostgreSQL database</summary>
 
-2. Copy the string labeled **"Use this connection string optimized for Prisma ORM"** and add it to the `.env` under `DATABASE_URL`
+With a Prisma account, create a database in the [Prisma Console](https://console.prisma.io). Copy the direct connection string, which starts with `postgres://` or `postgresql://`, or take the one of your own PostgreSQL database. Use an empty database, because the commands below can delete existing data. The database user needs permission to create databases, because `prisma migrate dev` creates a temporary shadow database. Then add the whole connection string to `.env`. For a remote database, it needs a setting that requires TLS, such as `sslmode=require`:
 
-That's it, your project is now configured to use Prisma Postgres!
+```bash
+# .env
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
+```
+
+</details>
 
 ### 3. Generate and migrate Prisma client
 
