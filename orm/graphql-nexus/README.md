@@ -45,7 +45,7 @@ npm install
 
 Create a temporary [Prisma Postgres](https://www.prisma.io/docs/postgres) database. You don't need an account.
 
-If `.env` already has a `DATABASE_URL` or `CLAIM_URL` that you still need, save it somewhere else first, because this command replaces both:
+If you already have an `.env` file, save a copy first. This command replaces `DATABASE_URL`, `DATABASE_URL_POOLED`, `CLAIM_URL` and `DATABASE_EXPIRES_AT` in it:
 
 ```terminal
 npx create-db@latest --env .env
