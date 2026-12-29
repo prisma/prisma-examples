@@ -20,7 +20,7 @@
         "@effect/platform-bun": "4.0.5",
         "@effect/platform-node": "4.0.5",
         "@effect/platform-node-shared": "4.0.5",
-        "@prisma/dev": "0.27.0",
+        "@prisma/dev": "0.27.1",
         "@types/node": "26.6.12",
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",
@@ -348,7 +348,7 @@
 
     "@prisma/debug": ["@prisma/debug@7.2.0", "", {}, "sha512-YSGTiSlBAVJPzX4ONZmMotL+ozJwQjRmZweQNIq/ER0tQJKJynNkRB3kyvt37eOfsbMCXk3gnLF6J9OJ4QWftw=="],
 
-    "@prisma/dev": ["@prisma/dev@0.27.0", "", { "dependencies": { "@electric-sql/pglite": "0.6.1", "@electric-sql/pglite-pgvector": "0.1.1", "@electric-sql/pglite-tools": "0.5.1", "@prisma/streams-local": "0.1.11", "foreground-child": "3.3.1", "get-port-please": "3.2.0", "pathe": "2.0.3", "proper-lockfile": "4.1.2", "remeda": "2.33.4", "std-env": "3.10.0", "valibot": "1.4.2", "zeptomatch": "2.1.0" }, "peerDependencies": { "vite": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0" }, "optionalPeers": ["vite"] }, "sha512-8q3n0/UreP3lDoXHF7VNWUFESkymBN7GOKYm/5Q+yecHs8BQgMehU1god/UQJjeCvmUa/bVYQ5ywvSbHsVfskA=="],
+    "@prisma/dev": ["@prisma/dev@0.27.1", "", { "dependencies": { "@electric-sql/pglite": "0.6.1", "@electric-sql/pglite-pgvector": "0.1.1", "@electric-sql/pglite-tools": "0.5.1", "@prisma/streams-local": "0.1.11", "foreground-child": "3.3.1", "get-port-please": "3.2.0", "pathe": "2.0.3", "proper-lockfile": "4.1.2", "remeda": "2.33.4", "std-env": "3.10.0", "valibot": "1.4.2", "zeptomatch": "2.1.0" }, "peerDependencies": { "vite": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0" }, "optionalPeers": ["vite"] }, "sha512-or8oHJqJ9Ab4FF0yeHIS+n1B0X1carQCYKMthR2T1dlUxGBxOnD0XevYFLSZimZX33/clhIB2oSTf6AI1KfWyw=="],
 
     "@prisma/get-platform": ["@prisma/get-platform@7.2.0", "", { "dependencies": { "@prisma/debug": "7.2.0" } }, "sha512-k1V0l0Td1732EHpAfi2eySTezyllok9dXb6UQanajkJQzPUGi3vO2z7jdkz67SypFTdmbnyGYxvEvYZdZsMAVA=="],
 
