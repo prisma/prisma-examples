@@ -30,7 +30,7 @@
     "@types/node": "24.19.5",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.2.3",
-    "alchemy": "2.0.0-beta.87",
+    "alchemy": "2.0.0-beta.88",
     "prisma": "8.0.0-rc.42",
     "tsx": "4.23.15",
     "typescript": "6.0.3"
