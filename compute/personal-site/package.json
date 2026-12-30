@@ -18,7 +18,7 @@
     "@prisma/composer": "0.42.0",
     "@prisma/composer-prisma-cloud": "0.42.0",
     "@astrojs/node": "11.2.3",
-    "astro": "7.5.4"
+    "astro": "7.5.5"
   },
   "devDependencies": {
     "@types/node": "25.9.13",
