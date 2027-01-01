@@ -17,6 +17,7 @@ const databaseTemplateIds = new Set([
   'tanstack-start',
   'room-booking-prisma-template',
   'scalable-indexing-platform-template',
+  'revenue-metrics',
 ])
 const packageManager = 'bun@1.3.14'
 // @prisma/composer matches the @prisma/composer-cli that this prisma depends
@@ -41,6 +42,7 @@ const effectPackages = [
 const communityTemplateIds = new Set([
   'room-booking-prisma-template',
   'scalable-indexing-platform-template',
+  'revenue-metrics',
 ])
 const lockfileNames = new Set([
   'bun.lock',
@@ -165,7 +167,7 @@ describe('Prisma Compute examples', () => {
 
     expect(Buffer.byteLength(manifestContents)).toBeLessThanOrEqual(256 * 1024)
     expect(manifest.version).toBe(1)
-    expect(manifest.templates).toHaveLength(6)
+    expect(manifest.templates).toHaveLength(7)
     expect(manifest.templates.length).toBeLessThanOrEqual(100)
     expect(manifest.templates.map((template) => template.id)).toEqual([
       'hono',
@@ -174,6 +176,7 @@ describe('Prisma Compute examples', () => {
       'personal-site',
       'room-booking-prisma-template',
       'scalable-indexing-platform-template',
+      'revenue-metrics',
     ])
     expect(
       new Set(manifest.templates.map((template) => template.id)).size,
