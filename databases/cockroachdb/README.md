@@ -19,7 +19,7 @@ The example consists of two parts:
 - Node.js installed.
 - [Docker](https://www.docker.com/products/docker-desktop) installed
 
-> **Note:** You can also connect to a [free CockroachDB Serverless Cluster](https://www.cockroachlabs.com/docs/cockroachcloud/create-a-serverless-cluster.html).
+> **Note:** You can also connect to a [free CockroachDB Serverless Cluster](https://www.cockroachlabs.com/docs/cockroachcloud/create-a-basic-cluster.html).
 
 ## 1. Download example & install dependencies
 
@@ -71,7 +71,7 @@ docker compose up -d
 
 ### (Option 2) Using CockroachDB Serverless
 
-Follow the following [guide](https://www.cockroachlabs.com/docs/cockroachcloud/create-a-serverless-cluster.html) to create a free CockroachDB Serverless cluster.
+Follow the following [guide](https://www.cockroachlabs.com/docs/cockroachcloud/create-a-basic-cluster.html) to create a free CockroachDB Serverless cluster.
 
 <!-- ### Start a locally installed CockroachDB
 
