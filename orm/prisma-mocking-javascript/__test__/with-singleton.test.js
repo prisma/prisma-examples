@@ -85,6 +85,10 @@ test('mocks sequential Prisma operation inside a transaction', async () => {
   // Assertions to validate the result
   expect(result.posts).toEqual(mockedPostsData);
   expect(result.totalPosts).toEqual(mockedCount);
+
+  // both queries must be built from the Post model delegate
+  expect(prismaMock.post.findMany).toHaveBeenCalledTimes(1);
+  expect(prismaMock.post.count).toHaveBeenCalledTimes(1);
 });
 
 test('should return all posts by a specific user', async () => {

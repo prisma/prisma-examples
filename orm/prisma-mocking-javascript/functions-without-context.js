@@ -32,7 +32,7 @@ async function getAllUsers() {
 
 async function getUsersAndCount() {
   const [posts, totalPosts] = await prisma.$transaction([
-    prisma.posts.findMany(),
+    prisma.post.findMany(),
     prisma.post.count(),
   ]);
 
